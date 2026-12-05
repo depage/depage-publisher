@@ -1,0 +1,37 @@
+{
+    "name": "depage/publisher",
+    "description": "depage-publisher tracks the published state of files and urls and copies files to the publish target",
+    "type": "library",
+    "keywords": [
+        "publisher",
+        "publishing"
+    ],
+    "require": {
+        "php": ">=8.3",
+        "depage/db": "dev-master",
+        "depage/fs": "dev-master"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": { "Depage\\Publisher\\": "" }
+    },
+    "support": {
+        "email": "info@depage.net",
+        "source": "https://github.com/depage/depage-publisher",
+        "issues": "https://github.com/depage/depage-publisher/issues"
+
+    },
+    "license": [
+        "MIT",
+        "GPL-2.0"
+    ],
+    "authors": [
+        {
+            "name": "Frank Hellenkamp",
+            "homepage": "http://depage.net",
+            "role": "Developer"
+        }
+    ]
+}

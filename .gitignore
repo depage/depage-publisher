@@ -1,0 +1,8 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/Tests/.phpunit.cache/
+/Tests/Report/
+/.DS_Store
+**/.DS_Store
+/_vimsession.vis
