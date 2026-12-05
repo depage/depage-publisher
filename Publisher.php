@@ -46,6 +46,39 @@ class Publisher
     }
     // }}}
 
+    // {{{ updateSchema()
+    /**
+     * @brief updateSchema
+     *
+     * creates or updates the tables that track the published state of
+     * files and urls. the table names in the schema files use the
+     * "_proj_PROJECTNAME_" placeholder, which is replaced with the prefix
+     * of the given pdo, so the caller has to pass a pdo whose prefix ends
+     * in "_proj_<project name>".
+     *
+     * @param \Depage\Db\Pdo $pdo database connection
+     * @return void
+     **/
+    public static function updateSchema($pdo)
+    {
+        $schema = new \Depage\Db\Schema($pdo);
+
+        $schema->setReplace(
+            function ($tableName) use ($pdo) {
+                // the table names in the schema files use the
+                // "_proj_PROJECTNAME_" placeholder; the given pdo is the
+                // project connection whose prefix already ends in
+                // "_proj_<project name>", so the placeholder is replaced
+                // with the prefix of that connection
+                return str_replace("_proj_PROJECTNAME_", $pdo->prefix . "_", $tableName);
+            }
+        );
+
+        $schema->loadGlob(__DIR__ . "/Sql/*.sql");
+        $schema->update();
+    }
+    // }}}
+
     // {{{ testConnection()
     /**
      * @brief testConnection

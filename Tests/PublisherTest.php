@@ -423,6 +423,34 @@ class PublisherTest extends TestCase
         $this->assertFileDoesNotExist($this->target . "test2.txt");
     }
     // }}}
+    // {{{ testUpdateSchema()
+    public function testUpdateSchema()
+    {
+        $this->requireDatabase();
+
+        // the schema is loaded by requireDatabase() above, so the tables
+        // exist; updateSchema() must be idempotent and leave the tables
+        // usable. dropping them first proves that updateSchema() really
+        // creates them again.
+        $basePrefix = preg_replace('/_proj_[^_]*$/', '', $this->pdo->prefix);
+        foreach (["published_files", "published_urls"] as $table) {
+            $this->pdo->query("DROP TABLE IF EXISTS `{$basePrefix}_proj_test_$table`");
+        }
+
+        \Depage\Publisher\Publisher::updateSchema($this->pdo);
+
+        $result = $this->pdo->query("SHOW TABLES LIKE '{$basePrefix}_proj_test_published_files'");
+        $this->assertSame(1, $result->rowCount());
+
+        $result = $this->pdo->query("SHOW TABLES LIKE '{$basePrefix}_proj_test_published_urls'");
+        $this->assertSame(1, $result->rowCount());
+
+        // the publisher must be able to use the tables afterwards
+        file_put_contents($this->source . "test.txt", "content");
+        $this->publisher->publishFile($this->source . "test.txt", "test.txt");
+        $this->assertFileExists($this->target . "test.txt");
+    }
+    // }}}
 }
 
 /* vim:set ft=php sw=4 sts=4 fdm=marker et : */

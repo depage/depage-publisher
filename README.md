@@ -31,7 +31,10 @@ $fs = Fs::factory(""); // the publish target
 
 $publisher = new Publisher($pdo, $fs, $publishId);
 
-$publisher->updateSchema(); // create/update the tables
+// create/update the tables; the pdo must be the project connection whose
+// prefix ends in "_proj_<project name>", because the table names in the
+// schema files use the "_proj_PROJECTNAME_" placeholder
+Publisher::updateSchema($pdo);
 
 $publisher->publishString("content", "test.txt", $updated);
 $publisher->publishFile($source, "target.txt", $updated);
@@ -39,7 +42,8 @@ $publisher->publishFile($source, "target.txt", $updated);
 
 The database schema lives in `Sql/` and is applied with
 `Depage\Db\Schema`; the table names use the `_proj_PROJECTNAME_`
-placeholder, so the caller has to replace it with the project name.
+placeholder, which `updateSchema()` replaces with the prefix of the
+given pdo.
 
 Tests
 -----
