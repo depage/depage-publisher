@@ -17,6 +17,14 @@ Installation
 composer require depage/publisher
 ```
 
+Requirements
+------------
+
+- PHP >= 8.3
+- [depage/db](https://github.com/depage/depage-db)
+- [depage/fs](https://github.com/depage/depage-fs)
+- a MySQL/MariaDB server
+
 Usage
 -----
 
