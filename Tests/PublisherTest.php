@@ -53,6 +53,7 @@ class PublisherTest extends TestCase
         $this->pdo = depage_test_pdo('publisher_test_proj_test');
 
         if ($this->pdo === null) {
+            depage_test_require_database();
             $this->markTestSkipped('no test database available');
         }
 
@@ -142,20 +143,14 @@ class PublisherTest extends TestCase
     /**
      * @brief stubPdo
      *
-     * builds a Depage\Db\Pdo without connecting, for tests that only need
-     * the object for its constructor type hint
+     * builds a pdo that answers the published-files queries from memory, so
+     * that the tests which only publish files run without a database
      *
-     * @return \Depage\Db\Pdo
+     * @return \Depage\Publisher\Tests\StubPdo
      **/
     protected function stubPdo()
     {
-        $class = new ReflectionClass(\Depage\Db\Pdo::class);
-        $pdo = $class->newInstanceWithoutConstructor();
-
-        $prefix = $class->getProperty('prefix');
-        $prefix->setValue($pdo, 'publisher_test');
-
-        return $pdo;
+        return new \Depage\Publisher\Tests\StubPdo('publisher_test_proj_test');
     }
     // }}}
     // {{{ rmr()
